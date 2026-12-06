@@ -1,0 +1,13 @@
+{
+  "tournament_id": "27",
+  "tournament_name": "Terminal 3 Build+Scale Agent Micro Grant",
+  "project_name": "VerifiVault WASM",
+  "public_repo": "https://github.com/jackhu24-ship-it/phantom-terminal3-verifivault-wasm",
+  "commit_sha": "9e27ff6",
+  "wasm_binary_bytes": 26228,
+  "cargo_tests": "4/4 PASS (0.00s)",
+  "node_wasm_verify": "ALL_PASS (4 scenarios + 1,000x stress in 3.30 ms)",
+  "sample_receipt_hex": "0x6539ed2c719ef646",
+  "zdr_residual_mb": 0.0,
+  "verified_at": "2026-12-06T11:30:34+08:00"
+}

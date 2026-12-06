@@ -1,0 +1,6 @@
+flowchart LR
+    User["User Local Credentials"] --> Wasm["VerifiVault WASM (26 KB rust wasm32)"]
+    Agent["Autonomous AI Agent"] --> Policy["Policy and Loop Breaker Gate"]
+    Policy --> Wasm
+    Wasm --> Verdict["Boolean Selective-Disclosure Verdict + Receipt"]
+    Wasm --> ZDR["3-Pass ZDR Wipe (0xAA->0x55->0x00 = 0.00 MB)"]

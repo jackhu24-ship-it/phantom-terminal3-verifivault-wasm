@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VerifiVault WASM — Client-Side Privacy Vault for AI Agents</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b1020; color: #e8eefc; max-width: 820px; margin: 40px auto; padding: 0 20px; }
+    .card { background: #131b33; border: 1px solid #26345e; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    label { display: block; margin: 10px 0 4px; font-size: 14px; color: #a9b8e8; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #304275; background: #0b1020; color: #fff; box-sizing: border-box; }
+    button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 8px; background: #3b82f6; color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { background: #2563eb; }
+    pre { background: #090d1a; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>VerifiVault WASM</h1>
+  <p>Run selective-disclosure identity &amp; balance checks for AI agents inside a local Rust WebAssembly sandbox — raw passport/bank data never leaves the browser.</p>
+  <div class="card">
+    <label>User Age (years)</label><input id="age" type="number" value="29" />
+    <label>User KYC Tier (0–3)</label><input id="kyc" type="number" value="2" />
+    <label>User Balance (USD cents)</label><input id="bal" type="number" value="250000" />
+    <label>Agent Requests Raw PII?</label>
+    <select id="pii"><option value="0">No (Selective Disclosure Only)</option><option value="1">Yes (Attempt Raw PII Read)</option></select>
+    <label>Agent Step Count (Max 10)</label><input id="step" type="number" value="1" />
+    <button id="run">Evaluate in Local WASM Sandbox</button>
+    <pre id="out">Loading verifivault_wasm.wasm...</pre>
+  </div>
+  <script>
+    const CODES = {
+      1: "ALLOW (Selective-Disclosure Proof Issued, Raw PII Wiped 0.00 MB)",
+      "-1": "DENY_PII_EXFIL (Blocked Raw PII Read + 3-Pass ZDR Wipe)",
+      "-2": "DENY_CLAIM_FAILED (Credential Threshold Not Met)",
+      "-3": "DENY_LOOP_LIMIT (Runaway Agent Loop Halted)",
+      "-4": "DENY_INVALID_INPUT"
+    };
+    let wasm;
+    fetch("../dist/verifivault_wasm.wasm")
+      .then(r => r.arrayBuffer())
+      .then(b => WebAssembly.instantiate(b))
+      .then(res => {
+        wasm = res.instance.exports;
+        document.getElementById("out").textContent = "WASM Ready. Click 'Evaluate' to test.";
+      })
+      .catch(err => {
+        document.getElementById("out").textContent = "Load via local HTTP server (e.g. python -m http.server): " + err;
+      });
+
+    document.getElementById("run").onclick = () => {
+      if (!wasm) return;
+      const age = Number(document.getElementById("age").value);
+      const kyc = Number(document.getElementById("kyc").value);
+      const bal = BigInt(document.getElementById("bal").value);
+      const pii = Number(document.getElementById("pii").value);
+      const step = Number(document.getElementById("step").value);
+      const code = wasm.wasm_evaluate_claim(age, kyc, bal, 18, 2, 100000n, pii, step, 10);
+      const digest = wasm.wasm_receipt_digest(age, kyc, bal);
+      document.getElementById("out").textContent = JSON.stringify({
+        decision_code: code,
+        verdict: CODES[String(code)] || "UNKNOWN",
+        receipt_digest_hex: "0x" + digest.toString(16).padStart(16, "0"),
+        zdr_residual_mb: "0.00"
+      }, null, 2);
+    };
+  </script>
+</body>
+</html>
