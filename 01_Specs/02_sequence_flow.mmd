@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant User as User Device
+    participant Agent as AI Assistant
+    participant Wasm as VerifiVault WASM
+    Agent->>Wasm: Request eligibility check (age>=18, kyc>=2, bal>=$1000)
+    User->>Wasm: Load local credential inside browser memory
+    alt Agent asks for raw passport or loops > 10 steps
+        Wasm->>Wasm: 3-Pass ZDR Wipe (0xAA->0x55->0x00)
+        Wasm-->>Agent: HARD BLOCK (-1 PII_EXFIL or -3 LOOP_LIMIT)
+    else Clean selective-disclosure request
+        Wasm->>Wasm: Evaluate predicates locally + compute receipt hash
+        Wasm->>Wasm: 3-Pass ZDR Wipe (0.00 MB residual)
+        Wasm-->>Agent: ALLOW (+1) + Proof Receipt (Raw PII never sent)
+    end

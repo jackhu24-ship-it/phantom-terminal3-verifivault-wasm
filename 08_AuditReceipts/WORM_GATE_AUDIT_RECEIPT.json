@@ -1,0 +1,31 @@
+{
+  "status": "ALL_PASS",
+  "worm_receipt_id": "WORM-GATE-TERMINAL3-EF4AF831A62BA4DC",
+  "checks": {
+    "drawers_10_of_10": {
+      "pass": true,
+      "detail": []
+    },
+    "required_artifacts": {
+      "pass": true,
+      "detail": []
+    },
+    "pdf_exact_10_pages": {
+      "pass": true,
+      "detail": 10
+    },
+    "mp4_gt_500kb": {
+      "pass": true,
+      "detail": 4311987
+    },
+    "cover_png_valid": {
+      "pass": true,
+      "detail": 306611
+    },
+    "zero_cjk_leak": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "zdr_residual_mb": 0.0
+}

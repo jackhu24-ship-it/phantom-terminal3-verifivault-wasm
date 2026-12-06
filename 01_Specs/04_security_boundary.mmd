@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph Cloud["Untrusted Cloud LLM & External APIs"]
+        LLM["Cloud AI Agent (Only Receives Yes/No Verdict)"]
+    end
+    subgraph Local["User Local Browser / Edge WASM Sandbox"]
+        Cred["Raw Passport / Bank Data (Never Leaves RAM)"]
+        Guard["VerifiVault 26 KB Rust WASM Policy Guard"]
+        ZDR["Volatile 3-Pass ZDR Wipe (0.00 MB Residual)"]
+        Cred --> Guard --> ZDR
+    end
+    Guard -.->|"Boolean Proof + Receipt Only"| LLM

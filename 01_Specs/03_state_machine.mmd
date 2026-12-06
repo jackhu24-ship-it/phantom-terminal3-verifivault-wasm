@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INSPECT_REQUEST: Agent Call Arrives
+    INSPECT_REQUEST --> BLOCK_PII: requests_raw_pii == true
+    INSPECT_REQUEST --> BLOCK_LOOP: step_count > max_steps
+    INSPECT_REQUEST --> EVAL_LOCAL: Clean Policy Check
+    EVAL_LOCAL --> ZDR_WIPE: Boolean Verdict Ready
+    BLOCK_PII --> ZDR_WIPE: Atomic Reclaim
+    BLOCK_LOOP --> ZDR_WIPE: Atomic Reclaim
+    ZDR_WIPE --> SEALED: 0.00 MB Residual + Receipt
+    SEALED --> IDLE
