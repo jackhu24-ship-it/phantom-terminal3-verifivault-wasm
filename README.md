@@ -13,8 +13,8 @@
 | **02 · Source Code** | [02_SourceCode/](./02_SourceCode/) | [Rust Core (`src/lib.rs`)](./src/lib.rs) · [Cargo.toml](./Cargo.toml) · [Prebuilt 26 KB `.wasm`](./dist/verifivault_wasm.wasm) · [Node Benchmark](./tests/verify_wasm.mjs) |
 | **03 · Cover & Logo** | [03_CoverImage_16x9/](./03_CoverImage_16x9/) | [cover_image_16x9.png](./03_CoverImage_16x9/cover_image_16x9.png) (2560x1440) · [logo_square.png](./03_CoverImage_16x9/logo_square.png) (1024x1024) |
 | **04 · Pitch Deck (PDF)** | [04_Slides_PDF/](./04_Slides_PDF/) | [PHANToM_GRID_Terminal3_VerifiVault_WASM_Official_Deck.pdf](./04_Slides_PDF/PHANToM_GRID_Terminal3_VerifiVault_WASM_Official_Deck.pdf) (10-Page Vector PDF + QR) |
-| **05 · Broadcast Demo Video** | [05_DemoVideo_1440P/](./05_DemoVideo_1440P/) | [verifivault_terminal3_demo_1440p.mp4](./05_DemoVideo_1440P/verifivault_terminal3_demo_1440p.mp4) (Life-Anchored Demo + Voiceover) |
-| **06 · Interactive Browser App** | [06_LiveApp/](./06_LiveApp/) | [index.html](./06_LiveApp/index.html) (Zero-Framework Browser WASM Sandbox UI) |
+| **05 · Broadcast Demo Video** | [05_DemoVideo_1440P/](./05_DemoVideo_1440P/) | [**Watch Online Directly (MP4)**](https://jackhu24-ship-it.github.io/phantom-terminal3-verifivault-wasm/05_DemoVideo_1440P/verifivault_terminal3_demo_1440p.mp4) · [Download Raw MP4](./05_DemoVideo_1440P/verifivault_terminal3_demo_1440p.mp4) |
+| **06 · Interactive Browser App** | [06_LiveApp/](./06_LiveApp/) | [**Launch Live WASM Sandbox**](https://jackhu24-ship-it.github.io/phantom-terminal3-verifivault-wasm/06_LiveApp/index.html) · [Source `index.html`](./06_LiveApp/index.html) |
 | **07 · Submission Package** | [07_SubmissionPackage/](./07_SubmissionPackage/) | [DORAHACKS_BUIDL_SUBMISSION.md](./07_SubmissionPackage/DORAHACKS_BUIDL_SUBMISSION.md) |
 | **08 · Audit & WORM** | [08_AuditReceipts/](./08_AuditReceipts/) | [WORM_GATE_AUDIT_RECEIPT.json](./08_AuditReceipts/WORM_GATE_AUDIT_RECEIPT.json) · [gate_audit_drawers.py](./08_AuditReceipts/gate_audit_drawers.py) |
 | **09 · Chaos Reports** | [09_ChaosReports/](./09_ChaosReports/) | [chaos_benchmark_report.md](./09_ChaosReports/chaos_benchmark_report.md) |
