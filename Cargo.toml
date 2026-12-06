@@ -1,0 +1,15 @@
+[package]
+name = "verifivault_wasm"
+version = "1.0.0"
+edition = "2021"
+description = "Client-side Rust + WebAssembly privacy vault and selective-disclosure policy guard for autonomous AI agents (Terminal 3 Build+Scale Agent Micro Grant)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

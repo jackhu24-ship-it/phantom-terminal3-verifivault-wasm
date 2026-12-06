@@ -1,0 +1,9 @@
+/target/
+*.log
+.env
+.env.*
+*.key
+*.pem
+*wallet*
+*seed*
+*mnemonic*
